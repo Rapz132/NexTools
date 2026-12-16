@@ -1,0 +1,27 @@
+/* Gaya khusus halaman alat */
+.page-head { padding: calc(var(--nav-h) + 40px) 0 24px; }
+.page-head h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); font-weight: 800; }
+.page-head p { margin-top: 10px; color: var(--muted); max-width: 56ch; }
+
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: thin; }
+.tab { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-weight: 600; font-size: .9rem; transition: all .2s var(--ease); }
+.tab:hover { color: var(--text); border-color: #3a4879; }
+.tab[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+
+.tool-panel[hidden] { display: none; }
+.tool-panel .demo-head { flex-wrap: wrap; }
+.io { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .io { grid-template-columns: 1fr; } }
+.io textarea { min-height: 220px; }
+.opt { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
+select, .input { min-height: 36px; padding: 0 10px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line); color: var(--text); font: .9rem var(--font-body); }
+select:focus, .input:focus { outline: none; border-color: var(--gold); }
+.input { width: 100%; min-height: 44px; font-family: var(--font-mono); }
+.hash-row { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 10px; }
+.hash-row b { font: 600 .9rem var(--font-display); }
+.hash-row .input { font-size: .8rem; }
+@media (max-width: 560px) { .hash-row { grid-template-columns: 1fr auto; } .hash-row b { grid-column: 1 / -1; } }
+.sub { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sub h3 { font-size: 1rem; }
+.grow { flex: 1; min-width: 200px; }
