@@ -1,4 +1,4 @@
-import { TOOLS } from "./tools-registry.js";
+import { TOOLS } from "./tools-registry.js?v=2";
 
 export function renderToolGrid() {
   const grid = document.getElementById("toolGrid");
