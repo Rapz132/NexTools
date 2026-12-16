@@ -1,7 +1,0 @@
-.studio-preview { min-height: 260px; }
-.studio-preview canvas { display: block; width: 100%; height: auto; max-width: 640px; border-radius: var(--r-sm); }
-.badge.is-bad { color: var(--danger); border-color: rgba(255, 122, 122, .45); }
-.badge[hidden] { display: none; }
-.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.file-name { color: var(--muted); font-size: .85rem; word-break: break-all; }
-.note { color: var(--muted); font-size: .85rem; line-height: 1.5; }
