@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXTOOLS: Alat online all-in-one</title>
+  <meta name="description" content="Developer tools, image tools, PDF tools, QR generator, AI QR Studio, dan AI Agent dalam satu platform. File diproses langsung di browser Anda.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="NEXTOOLS beranda">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b84b"/><path d="M9 23V9l14 14V9" fill="none" stroke="#1b1403" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        NEXTOOLS
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#alat">Alat</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#privasi">Privasi</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#demo">Coba sekarang</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Semua alat online dalam satu tempat.</h1>
+          <p class="hero-sub">Developer tools, gambar, PDF, dan QR langsung diproses di browser Anda. File tidak diunggah ke server.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#demo">Coba Base64</a>
+            <a class="btn" href="#alat">Lihat semua alat</a>
+          </div>
+        </div>
+
+        <div class="hero-demo" id="demo">
+          <div class="demo">
+            <div class="demo-head">
+              <span class="demo-title">Base64 Encoder / Decoder</span>
+              <div class="seg" role="group" aria-label="Mode">
+                <button type="button" id="modeEncode" aria-pressed="true">Encode</button>
+                <button type="button" id="modeDecode" aria-pressed="false">Decode</button>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="field">
+                <label for="b64In" id="b64InLabel">Teks asli</label>
+                <textarea id="b64In" spellcheck="false" placeholder="Ketik atau tempel teks di sini"></textarea>
+              </div>
+              <div class="field">
+                <label for="b64Out" id="b64OutLabel">Hasil Base64</label>
+                <textarea id="b64Out" spellcheck="false" readonly placeholder="Hasil muncul di sini"></textarea>
+              </div>
+              <div class="demo-actions">
+                <button class="btn btn-primary btn-sm" type="button" id="b64Copy">Salin hasil</button>
+                <button class="btn btn-sm" type="button" id="b64Swap">Pakai hasil sebagai input</button>
+                <button class="btn btn-sm" type="button" id="b64Clear">Hapus</button>
+                <span class="demo-msg" id="b64Msg" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alat">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pilih alat yang Anda butuhkan</h2>
+          <p>Setiap kategori dibangun bertahap. Alat yang belum siap ditandai dengan jelas.</p>
+        </div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="wrap split">
+        <div class="section-head" style="margin:0">
+          <h2>AI yang membantu, bukan sekadar hiasan</h2>
+          <p>AI QR Studio menempatkan QR di gambar anime 2D Anda agar tetap bisa dipindai. AI Agent membaca error dan kode Anda, lalu menjelaskan penyebab dan solusinya.</p>
+        </div>
+        <div class="ai-panel">
+          <h3>Berjalan lewat backend yang aman</h3>
+          <p>Permintaan AI dikirim ke Cloudflare Worker. API key Gemini disimpan sebagai secret di Worker dan tidak pernah ada di kode halaman ini.</p>
+          <span class="badge is-ai">Tahap berikutnya</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privasi">
+      <div class="wrap split">
+        <div class="section-head" style="margin:0">
+          <h2>Data Anda tetap di perangkat Anda</h2>
+          <p>Alat non-AI bekerja sepenuhnya di browser. Anda bisa memutus internet setelah halaman terbuka dan alat tetap berjalan.</p>
+        </div>
+        <ul class="points">
+          <li><strong>Pemrosesan lokal</strong><span>Gambar, PDF, dan teks diolah dengan JavaScript di browser.</span></li>
+          <li><strong>Tanpa API key di frontend</strong><span>Semua kunci layanan AI hanya hidup di backend.</span></li>
+          <li><strong>Tanpa biaya tersembunyi</strong><span>Layanan berbayar tidak dipakai tanpa persetujuan Anda.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="year"></span> NEXTOOLS</span>
+      <nav aria-label="Footer"><a href="#alat">Alat</a><a href="#ai">AI</a><a href="#privasi">Privasi</a></nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
