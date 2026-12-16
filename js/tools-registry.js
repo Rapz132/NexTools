@@ -15,7 +15,7 @@ export const TOOLS = [
   { id: "qr", title: "QR Generator", status: "ready", href: "tools/qr.html",
     desc: "Buat QR untuk URL, teks, atau Wi-Fi, lalu unduh sebagai PNG atau SVG.",
     icon: icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/>') },
-  { id: "qr-ai", title: "AI QR Studio", status: "soon", ai: true, href: "tools/qr-studio.html",
+  { id: "qr-ai", title: "AI QR Studio", status: "ready", ai: true, href: "tools/qr-studio.html",
     desc: "Unggah gambar anime 2D dan masukkan URL. QR ditempatkan otomatis dan tetap bisa dipindai.",
     icon: icon('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>') },
   { id: "agent", title: "AI Agent", status: "soon", ai: true, href: "tools/agent.html",
