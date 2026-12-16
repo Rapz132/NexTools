@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI QR Studio | NEXTOOLS</title>
+  <meta name="description" content="Unggah gambar, masukkan URL, dan QR ditempatkan otomatis di area paling tenang lalu diuji agar tetap bisa dipindai.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="stylesheet" href="../css/qr.css">
+  <link rel="stylesheet" href="../css/qr-studio.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="../index.html" aria-label="NEXTOOLS beranda">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b84b"/><path d="M9 23V9l14 14V9" fill="none" stroke="#1b1403" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        NEXTOOLS
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Beranda</a></li>
+        <li><a href="../index.html#alat">Semua alat</a></li>
+        <li><a href="qr.html">QR Generator</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#studioForm">Mulai</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>AI QR Studio</h1>
+        <p>Unggah gambar dan masukkan URL. QR ditaruh di area gambar yang paling sedikit detailnya, lalu diuji pindai otomatis. Gambar diproses di browser dan tidak diunggah.</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:80px">
+      <div class="qr-layout">
+        <form class="demo" id="studioForm" autocomplete="off">
+          <div class="demo-head"><span class="demo-title">Gambar dan isi QR</span></div>
+          <div class="demo-body">
+            <div class="field">
+              <label for="imgFile">Gambar (JPG, PNG, WebP)</label>
+              <div class="file-row">
+                <label class="btn btn-primary btn-sm" for="imgFile">Pilih gambar</label>
+                <input class="sr-only" type="file" id="imgFile" accept="image/*">
+                <span class="file-name" id="imgName"></span>
+              </div>
+            </div>
+            <div class="field"><label for="urlIn">URL atau teks</label>
+              <input class="input" id="urlIn" inputmode="url" spellcheck="false" placeholder="https://contoh.com"></div>
+
+            <div class="opts">
+              <label>Posisi
+                <select id="pos">
+                  <option value="auto" selected>Otomatis (area tenang)</option>
+                  <option value="br">Kanan bawah</option><option value="bl">Kiri bawah</option>
+                  <option value="tr">Kanan atas</option><option value="tl">Kiri atas</option>
+                  <option value="center">Tengah</option>
+                </select></label>
+              <label>Ukuran QR
+                <select id="sizeSel"><option value="s">Kecil</option><option value="m" selected>Sedang</option><option value="l">Besar</option></select></label>
+              <label>Warna QR<input type="color" id="fg" value="#111111"></label>
+              <label>Warna panel<input type="color" id="panelColor" value="#ffffff"></label>
+            </div>
+            <label class="check"><input type="checkbox" id="round" checked> Sudut panel membulat</label>
+            <div class="demo-actions"><button type="button" class="btn btn-sm" id="reset">Reset</button></div>
+          </div>
+        </form>
+
+        <div class="demo">
+          <div class="demo-head"><span class="demo-title">Hasil</span><span class="badge" id="status" hidden></span></div>
+          <div class="demo-body">
+            <div class="qr-preview studio-preview" id="preview" aria-live="polite"></div>
+            <p class="note" id="note" role="status"></p>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="dlPng" disabled>Unduh PNG</button>
+              <span class="demo-msg" id="studioMsg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="year"></span> NEXTOOLS</span>
+      <nav aria-label="Footer"><a href="../index.html">Beranda</a><a href="../index.html#alat">Semua alat</a></nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script type="module" src="../js/qr-studio.js"></script>
+</body>
+</html>
