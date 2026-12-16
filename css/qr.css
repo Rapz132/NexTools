@@ -1,0 +1,15 @@
+.qr-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .qr-layout { grid-template-columns: 1fr; } }
+.qr-layout [hidden] { display: none !important; }
+.qr-preview { display: grid; place-items: center; min-height: 300px; padding: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); }
+.qr-preview svg { width: 100%; height: auto; max-width: 320px; border-radius: 6px; }
+.qr-empty { color: var(--muted); text-align: center; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opts label { display: grid; gap: 6px; color: var(--muted); font-size: .85rem; }
+.opts select { min-height: 44px; }
+input[type="color"] { width: 100%; height: 44px; padding: 4px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line); cursor: pointer; }
+.check { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; }
+.check input { width: 18px; height: 18px; accent-color: var(--gold); }
+.warn { color: var(--gold); font-size: .85rem; min-height: 1.2em; }
+.fields { display: grid; gap: 14px; }
+.input:disabled { opacity: .5; }
