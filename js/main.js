@@ -1,5 +1,5 @@
 import { initNavbar } from "./navbar.js";
-import { renderToolGrid } from "./home.js";
+import { renderToolGrid } from "./home.js?v=2";
 import { initBase64Demo } from "./base64-demo.js";
 
 initNavbar();
