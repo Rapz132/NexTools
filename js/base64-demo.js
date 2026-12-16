@@ -1,11 +1,12 @@
+
 // Base64 dengan dukungan UTF-8 (emoji dan huruf non-Latin aman).
-const enc = (s) => {
+export const enc = (s) => {
   const bytes = new TextEncoder().encode(s);
   let bin = "";
   bytes.forEach((b) => (bin += String.fromCharCode(b)));
   return btoa(bin);
 };
-const dec = (s) => {
+export const dec = (s) => {
   const bin = atob(s.replace(/\s+/g, ""));
   const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
