@@ -12,7 +12,7 @@ export const TOOLS = [
   { id: "pdf", title: "PDF Tools", status: "soon", href: "tools/pdf.html",
     desc: "Gabung, pisah, dan susun ulang halaman PDF tanpa unggah file.",
     icon: icon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>') },
-  { id: "qr", title: "QR Generator", status: "soon", href: "tools/qr.html",
+  { id: "qr", title: "QR Generator", status: "ready", href: "tools/qr.html",
     desc: "Buat QR untuk URL, teks, atau Wi-Fi, lalu unduh sebagai PNG atau SVG.",
     icon: icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/>') },
   { id: "qr-ai", title: "AI QR Studio", status: "soon", ai: true, href: "tools/qr-studio.html",
