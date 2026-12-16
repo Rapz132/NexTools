@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Generator | NEXTOOLS</title>
+  <meta name="description" content="Buat QR code untuk URL, teks, atau Wi-Fi. Atur warna dan ukuran, lalu unduh sebagai PNG atau SVG.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="stylesheet" href="../css/qr.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="../index.html" aria-label="NEXTOOLS beranda">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b84b"/><path d="M9 23V9l14 14V9" fill="none" stroke="#1b1403" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        NEXTOOLS
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Beranda</a></li>
+        <li><a href="../index.html#alat">Semua alat</a></li>
+        <li><a href="developer.html">Developer Tools</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#qrForm">Mulai</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>QR Generator</h1>
+        <p>Buat QR untuk teks, URL, atau Wi-Fi. Semua dibuat di browser Anda, tanpa unggah data.</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:80px">
+      <div class="qr-layout">
+        <form class="demo" id="qrForm" autocomplete="off">
+          <div class="demo-head">
+            <span class="demo-title">Isi QR</span>
+            <div class="seg" role="group" aria-label="Jenis isi">
+              <button type="button" id="modeText" aria-pressed="true">Teks / URL</button>
+              <button type="button" id="modeWifi" aria-pressed="false">Wi-Fi</button>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="fields" id="fieldsText">
+              <div class="field"><label for="qrText">Teks atau URL</label>
+                <textarea id="qrText" spellcheck="false" placeholder="https://contoh.com"></textarea></div>
+            </div>
+            <div class="fields" id="fieldsWifi" hidden>
+              <div class="field"><label for="wifiSsid">Nama Wi-Fi (SSID)</label><input class="input" id="wifiSsid" spellcheck="false"></div>
+              <div class="field"><label for="wifiPass">Kata sandi</label><input class="input" id="wifiPass" spellcheck="false"></div>
+              <div class="field"><label for="wifiSec">Keamanan</label>
+                <select id="wifiSec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">Tanpa sandi</option></select></div>
+              <label class="check"><input type="checkbox" id="wifiHidden"> Jaringan tersembunyi</label>
+            </div>
+
+            <div class="opts">
+              <label>Warna QR<input type="color" id="fg" value="#000000"></label>
+              <label>Warna latar<input type="color" id="bg" value="#ffffff"></label>
+              <label>Koreksi error
+                <select id="ecc"><option value="L">L (7%)</option><option value="M" selected>M (15%)</option><option value="Q">Q (25%)</option><option value="H">H (30%)</option></select></label>
+              <label>Margin
+                <select id="margin"><option value="1">1 modul</option><option value="2">2 modul</option><option value="4" selected>4 modul</option><option value="6">6 modul</option></select></label>
+              <label>Ukuran unduhan
+                <select id="size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option><option value="2048">2048 px</option></select></label>
+            </div>
+            <div class="demo-actions"><button type="button" class="btn btn-sm" id="qrClear">Hapus isi</button></div>
+          </div>
+        </form>
+
+        <div class="demo">
+          <div class="demo-head"><span class="demo-title">Pratinjau</span></div>
+          <div class="demo-body">
+            <div class="qr-preview" id="preview" aria-live="polite"></div>
+            <p class="warn" id="qrWarn" role="status"></p>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="dlPng" disabled>Unduh PNG</button>
+              <button type="button" class="btn btn-sm" id="dlSvg" disabled>Unduh SVG</button>
+              <span class="demo-msg" id="qrMsg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="year"></span> NEXTOOLS</span>
+      <nav aria-label="Footer"><a href="../index.html">Beranda</a><a href="../index.html#alat">Semua alat</a></nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script type="module" src="../js/qr-page.js"></script>
+</body>
+</html>
