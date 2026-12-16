@@ -1,5 +1,5 @@
-import { initNavbar } from "./navbar.js";
-import { enc, dec } from "./base64-demo.js";
+import { initNavbar } from "./navbar.js?v=2";
+import { enc, dec } from "./base64-demo.js?v=2";
 
 initNavbar();
 document.getElementById("year").textContent = new Date().getFullYear();
