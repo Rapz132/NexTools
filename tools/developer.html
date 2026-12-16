@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Tools | NEXTOOLS</title>
+  <meta name="description" content="JSON formatter, Base64, URL encode, hash SHA, UUID, dan konverter timestamp. Semua berjalan di browser Anda.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="../index.html" aria-label="NEXTOOLS beranda">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b84b"/><path d="M9 23V9l14 14V9" fill="none" stroke="#1b1403" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        NEXTOOLS
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Beranda</a></li>
+        <li><a href="../index.html#alat">Semua alat</a></li>
+        <li><a href="../index.html#ai">AI</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#json">Mulai</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Developer Tools</h1>
+        <p>Alat harian untuk developer. Semua data diproses di browser dan tidak dikirim ke server.</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:80px">
+      <div class="tabs" role="tablist" aria-label="Pilih alat">
+        <button class="tab" role="tab" data-tool="json">JSON</button>
+        <button class="tab" role="tab" data-tool="base64">Base64</button>
+        <button class="tab" role="tab" data-tool="url">URL</button>
+        <button class="tab" role="tab" data-tool="hash">Hash</button>
+        <button class="tab" role="tab" data-tool="uuid">UUID</button>
+        <button class="tab" role="tab" data-tool="time">Timestamp</button>
+      </div>
+
+      <!-- JSON -->
+      <div class="tool-panel demo" id="json" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">JSON Formatter dan Validator</span>
+          <label class="opt">Indentasi <select data-indent><option value="2">2 spasi</option><option value="4">4 spasi</option><option value="tab">Tab</option></select></label></div>
+        <div class="demo-body">
+          <div class="io">
+            <div class="field"><label for="jsonIn">JSON</label><textarea id="jsonIn" data-in spellcheck="false" placeholder='{"nama":"NEXTOOLS"}'></textarea></div>
+            <div class="field"><label for="jsonOut">Hasil</label><textarea id="jsonOut" data-out readonly spellcheck="false"></textarea></div>
+          </div>
+          <div class="demo-actions">
+            <button class="btn btn-primary btn-sm" data-action="format">Format</button>
+            <button class="btn btn-sm" data-action="minify">Minify</button>
+            <button class="btn btn-sm" data-action="copy">Salin hasil</button>
+            <button class="btn btn-sm" data-action="clear">Hapus</button>
+            <span class="demo-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base64 -->
+      <div class="tool-panel demo" id="base64" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">Base64 Encoder / Decoder</span></div>
+        <div class="demo-body">
+          <div class="io">
+            <div class="field"><label for="b64In">Input</label><textarea id="b64In" data-in spellcheck="false" placeholder="Teks atau Base64"></textarea></div>
+            <div class="field"><label for="b64Out">Hasil</label><textarea id="b64Out" data-out readonly spellcheck="false"></textarea></div>
+          </div>
+          <div class="demo-actions">
+            <button class="btn btn-primary btn-sm" data-action="encode">Encode</button>
+            <button class="btn btn-sm" data-action="decode">Decode</button>
+            <button class="btn btn-sm" data-action="copy">Salin hasil</button>
+            <button class="btn btn-sm" data-action="clear">Hapus</button>
+            <span class="demo-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- URL -->
+      <div class="tool-panel demo" id="url" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">URL Encode / Decode</span>
+          <label class="opt">Mode <select data-urlmode><option value="component">Bagian URL (parameter)</option><option value="full">URL lengkap</option></select></label></div>
+        <div class="demo-body">
+          <div class="io">
+            <div class="field"><label for="urlIn">Input</label><textarea id="urlIn" data-in spellcheck="false" placeholder="halo dunia & kopi"></textarea></div>
+            <div class="field"><label for="urlOut">Hasil</label><textarea id="urlOut" data-out readonly spellcheck="false"></textarea></div>
+          </div>
+          <div class="demo-actions">
+            <button class="btn btn-primary btn-sm" data-action="encode">Encode</button>
+            <button class="btn btn-sm" data-action="decode">Decode</button>
+            <button class="btn btn-sm" data-action="copy">Salin hasil</button>
+            <button class="btn btn-sm" data-action="clear">Hapus</button>
+            <span class="demo-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hash -->
+      <div class="tool-panel demo" id="hash" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">Hash SHA</span></div>
+        <div class="demo-body">
+          <div class="field"><label for="hashIn">Teks</label><textarea id="hashIn" data-in spellcheck="false" placeholder="Ketik teks, hash dihitung otomatis"></textarea></div>
+          <div id="hashRows" style="display:grid;gap:10px"></div>
+          <div class="demo-actions"><button class="btn btn-sm" data-action="clear">Hapus</button><span class="demo-msg" role="status" aria-live="polite"></span></div>
+        </div>
+      </div>
+
+      <!-- UUID -->
+      <div class="tool-panel demo" id="uuid" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">UUID v4 Generator</span>
+          <label class="opt">Jumlah <select data-count><option>1</option><option>5</option><option>10</option><option>25</option></select></label></div>
+        <div class="demo-body">
+          <div class="field"><label for="uuidOut">Hasil</label><textarea id="uuidOut" data-out readonly spellcheck="false" style="min-height:160px"></textarea></div>
+          <div class="demo-actions">
+            <button class="btn btn-primary btn-sm" data-action="generate">Buat baru</button>
+            <button class="btn btn-sm" data-action="copy">Salin semua</button>
+            <span class="demo-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timestamp -->
+      <div class="tool-panel demo" id="time" role="tabpanel" hidden>
+        <div class="demo-head"><span class="demo-title">Konverter Timestamp</span></div>
+        <div class="demo-body">
+          <div class="sub" style="border:0;padding:0">
+            <h3>Unix ke tanggal</h3>
+            <div class="demo-actions">
+              <input class="input grow" id="tsIn" inputmode="numeric" placeholder="Contoh: 1765000000 atau 1765000000000" aria-label="Timestamp Unix">
+              <button class="btn btn-primary btn-sm" data-action="toDate">Konversi</button>
+              <button class="btn btn-sm" data-action="now">Sekarang</button>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>Tanggal ke Unix</h3>
+            <div class="demo-actions">
+              <input class="input grow" id="dtIn" type="datetime-local" step="1" aria-label="Tanggal dan waktu lokal">
+              <button class="btn btn-primary btn-sm" data-action="toUnix">Konversi</button>
+            </div>
+          </div>
+          <div class="field"><label for="timeOut">Hasil</label><textarea id="timeOut" data-out readonly spellcheck="false" style="min-height:130px"></textarea></div>
+          <div class="demo-actions">
+            <button class="btn btn-sm" data-action="copy">Salin hasil</button>
+            <span class="demo-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="year"></span> NEXTOOLS</span>
+      <nav aria-label="Footer"><a href="../index.html">Beranda</a><a href="../index.html#alat">Semua alat</a></nav>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/dev-tools.js"></script>
+</body>
+</html>
