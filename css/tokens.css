@@ -1,0 +1,24 @@
+/* Design tokens NEXTOOLS: ubah warna/font di sini saja */
+:root {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #1a2342;
+  --line: #27325a;
+  --text: #e9edf8;
+  --muted: #97a2c4;
+  --gold: #f2b84b;
+  --gold-ink: #1b1403;
+  --teal: #5ee0c8;
+  --danger: #ff7a7a;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --nav-h: 68px;
+  --wrap: 1120px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
