@@ -3,7 +3,7 @@
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 
 export const TOOLS = [
-  { id: "dev", title: "Developer Tools", status: "soon", href: "tools/developer.html",
+  { id: "dev", title: "Developer Tools", status: "ready", href: "tools/developer.html",
     desc: "JSON formatter, Base64, URL encode, hash, dan alat harian developer.",
     icon: icon('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>') },
   { id: "image", title: "Image Tools", status: "soon", href: "tools/image.html",
